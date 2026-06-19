@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redwood Coast Design Inventory</title>
+<style>
+:root{
+  --bg:#f7fbf8;
+  --card:#ffffff;
+  --ink:#17201c;
+  --muted:#667085;
+  --accent:#2f7d63;
+  --accent-dark:#245f4c;
+  --accent-soft:#e8f6ef;
+  --sun:#f8c95d;
+  --rose:#ffeff2;
+  --blue:#eaf3ff;
+  --border:#d9e6df;
+  --danger:#b42318;
+  --warn:#b54708;
+  --good:#027a48;
+  --shadow:0 8px 20px rgba(23,32,28,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(180deg,#f0faf4 0%,#f7fbf8 260px);
+  color:var(--ink);
+}
+header{
+  background:linear-gradient(135deg,#1f5f50,#5aa782);
+  color:#fff;
+  padding:28px 16px;
+  text-align:center;
+}
+header h1{margin:0;font-size:30px;letter-spacing:.3px}
+header p{margin:8px 0 0;opacity:.95;font-size:15px}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:14px 0;
+}
+.tabbtn{
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--ink);
+  padding:11px 13px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:700;
+  box-shadow:0 2px 8px rgba(23,32,28,.04);
+}
+.tabbtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:16px;
+  margin:12px 0;
+  box-shadow:var(--shadow);
+}
+h2,h3{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{
+  border-radius:18px;
+  padding:16px;
+  background:#fff;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.stat b{display:block;font-size:28px;margin-top:6px;color:var(--accent-dark)}
+.stat span{color:var(--muted);font-weight:700;font-size:13px}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-size:15px;
+  background:#fff;
+}
+textarea{min-height:80px}
+button{
+  border:0;
+  background:var(--accent);
+  color:#fff;
+  padding:12px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:800;
+  font-size:14px;
+}
+button:hover{background:var(--accent-dark)}
+button.secondary{background:#eef4f0;color:var(--ink);border:1px solid var(--border)}
+button.warn{background:var(--warn)}
+button.danger{background:var(--danger)}
+button.good{background:var(--good)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tablewrap{overflow:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:860px}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}
+th{background:#f1f7f3;color:#344054;position:sticky;top:0}
+tr:hover{background:#fbfdfb}
+.badge{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  background:var(--accent-soft);
+  color:var(--accent-dark);
+}
+.badge.low{background:#fff4e5;color:var(--warn)}
+.badge.ready{background:#e8f6ef;color:var(--good)}
+.badge.danger{background:#ffe8e6;color:var(--danger)}
+.hidden{display:none!important}
+.notice{
+  padding:12px;
+  border-radius:14px;
+  background:#fff9e8;
+  border:1px solid #f5dfa2;
+  color:#5d4200;
+  margin:10px 0;
+  font-weight:700;
+}
+.cheer{
+  background:linear-gradient(135deg,#fff9e8,#e8f6ef);
+  border:1px solid #d9eadc;
+}
+.small{font-size:12px;color:var(--muted)}
+.sizegrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sizebox label{font-size:12px;font-weight:800;color:var(--muted)}
+.sizebox input{margin-top:4px}
+.searchrow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.cameraBox{background:#f3f8f5;border:1px dashed var(--accent);padding:12px;border-radius:14px}
+#scannerVideo{width:100%;max-height:260px;background:#000;border-radius:14px}
+@media(max-width:850px){
+  .grid,.grid2,.statgrid,.searchrow{grid-template-columns:1fr}
+  .sizegrid{grid-template-columns:repeat(3,1fr)}
+  header h1{font-size:24px}
+  main{padding:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Redwood Coast Design Inventory</h1>
+  <p>Garments, DTF transfers, HTV, orders, reports, bulk entry, and barcode lookup — all in one happy little hub.</p>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tabbtn active" onclick="showTab('dashboard')">Dashboard</button>
+    <button class="tabbtn" onclick="showTab('garments')">Garments</button>
+    <button class="tabbtn" onclick="showTab('dtf')">DTF Transfers</button>
+    <button class="tabbtn" onclick="showTab('htv')">HTV</button>
+    <button class="tabbtn" onclick="showTab('orders')">Orders</button>
+    <button class="tabbtn" onclick="showTab('scanner')">Barcode Scan/Search</button>
+    <button class="tabbtn" onclick="showTab('reports')">Reports</button>
+  </div>
+
+  <section id="dashboard" class="tab">
+    <div class="card cheer">
+      <h2>Today’s Snapshot</h2>
+      <div class="statgrid">
+        <div class="stat"><span>Garments on hand</span><b id="statGarments">0</b></div>
+        <div class="stat"><span>DTF transfers</span><b id="statDtf">0</b></div>
+        <div class="stat"><span>HTV yards</span><b id="statHtv">0</b></div>
+        <div class="stat"><span>Ready to press</span><b id="statReady">0</b></div>
+      </div>
+      <div id="happyNote" class="notice">Add inventory to get started. You’ve got this.</div>
+    </div>
+    <div class="card">
+      <h3>Low Stock Alerts</h3>
+      <div id="lowStockList"></div>
+    </div>
+  </section>
+
+  <section id="garments" class="tab hidden">
+    <div class="card cheer">
+      <h2>Bulk Add Full Size Run</h2>
+      <p class="small">Perfect for adding “Gildan Grace sweatshirt in all sizes.” Enter the base item once, add quantities by size, and save.</p>
+      <div class="grid">
+        <select id="bulkType">
+          <option>Crewneck</option><option>Sweatshirt</option><option>Hoodie</option><option>T-Shirt</option><option>Tank</option><option>Long Sleeve</option><option>Other</option>
+        </select>
+        <input id="bulkBrand" placeholder="Brand/Style, ex: Gildan Grace" />
+        <input id="bulkColor" placeholder="Color, ex: Ash Grey" />
+        <input id="bulkCost" type="number" step="0.01" placeholder="Cost each" />
+        <input id="bulkLocation" placeholder="Location/Bin" />
+        <input id="bulkBarcode" placeholder="Barcode/SKU base optional" />
+        <input id="bulkReorder" type="number" placeholder="Low stock alert qty" />
+        <input id="bulkNotes" placeholder="Notes" />
+      </div>
+      <div class="sizegrid" id="bulkSizes"></div>
+      <div class="actions">
+        <button onclick="bulkAddGarments()">Add Size Run</button>
+        <button class="secondary" onclick="clearBulkSizes()">Clear Size Run</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Add One Garment</h2>
+      <div class="grid">
+        <select id="gType"><option>Crewneck</option><option>Sweatshirt</option><option>Hoodie</option><option>T-Shirt</option><option>Tank</option><option>Long Sleeve</option><option>Other</option></select>
+        <input id="gBrand" placeholder="Brand/Style" />
+        <input id="gColor" placeholder="Color" />
+        <input id="gSize" placeholder="Size" />
+        <input id="gQty" type="number" placeholder="Qty" />
+        <input id="gCost" type="number" step="0.01" placeholder="Cost" />
+        <input id="gLocation" placeholder="Location/Bin" />
+        <input id="gReorder" type="number" placeholder="Low alert qty" />
+        <input id="gBarcode" placeholder="Barcode/SKU" />
+        <input id="gNotes" placeholder="Notes" />
+      </div>
+      <div class="actions"><button onclick="addGarment()">Add Garment</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Garment Inventory</h2>
+      <div class="searchrow">
+        <input id="garmentSearch" oninput="renderGarments()" placeholder="Search garments, color, size, barcode..." />
+        <button class="secondary" onclick="exportCSV('garments')">Export Garments CSV</button>
+        <button class="secondary" onclick="print()">Print</button>
+      </div>
+      <div id="garmentsTable"></div>
+    </div>
+  </section>
+
+  <section id="dtf" class="tab hidden">
+    <div class="card">
+      <h2>Add DTF Transfer</h2>
+      <div class="grid">
+        <input id="dName" placeholder="Design name" />
+        <input id="dTeam" placeholder="Team/Customer" />
+        <input id="dSize" placeholder="Size" />
+        <input id="dQty" type="number" placeholder="Qty" />
+        <input id="dLocation" placeholder="Location" />
+        <input id="dReorder" type="number" placeholder="Low alert qty" />
+        <input id="dBarcode" placeholder="Barcode/SKU" />
+        <input id="dNotes" placeholder="Notes" />
+      </div>
+      <div class="actions"><button onclick="addDTF()">Add DTF</button></div>
+    </div>
+    <div class="card">
+      <h2>DTF Inventory</h2>
+      <input id="dtfSearch" oninput="renderDTF()" placeholder="Search DTF designs, customer, barcode..." />
+      <div id="dtfTable"></div>
+    </div>
+  </section>
+
+  <section id="htv" class="tab hidden">
+    <div class="card">
+      <h2>Add HTV</h2>
+      <div class="grid">
+        <input id="hType" placeholder="Type/Material, ex: Siser EasyWeed" />
+        <input id="hColor" placeholder="Color" />
+        <input id="hWidth" placeholder="Width, ex: 12 in" />
+        <input id="hYards" type="number" step="0.01" placeholder="Yards remaining" />
+        <input id="hAlert" type="number" step="0.01" placeholder="Low yard alert" />
+        <input id="hSupplier" placeholder="Supplier" />
+        <input id="hLocation" placeholder="Location" />
+        <input id="hBarcode" placeholder="Barcode/SKU" />
+        <input id="hNotes" placeholder="Notes" />
+      </div>
+      <div class="actions"><button onclick="addHTV()">Add HTV</button></div>
+    </div>
+    <div class="card">
+      <h2>HTV Inventory</h2>
+      <input id="htvSearch" oninput="renderHTV()" placeholder="Search HTV color, type, barcode..." />
+      <div id="htvTable"></div>
+    </div>
+  </section>
+
+  <section id="orders" class="tab hidden">
+    <div class="card">
+      <h2>Add Order</h2>
+      <div class="grid">
+        <input id="oCustomer" placeholder="Customer/Team" />
+        <input id="oItem" placeholder="Item/Job" />
+        <input id="oQty" type="number" placeholder="Qty" />
+        <select id="oStatus">
+          <option>Waiting for Garments</option>
+          <option>Waiting for Transfers</option>
+          <option>Waiting for HTV</option>
+          <option>Ready to Press</option>
+          <option>Pressed/Complete</option>
+          <option>Picked Up</option>
+        </select>
+        <input id="oPrice" type="number" step="0.01" placeholder="Price" />
+        <input id="oCost" type="number" step="0.01" placeholder="Cost" />
+        <input id="oDue" type="date" />
+        <input id="oNotes" placeholder="Notes" />
+      </div>
+      <div class="actions"><button onclick="addOrder()">Add Order</button></div>
+    </div>
+    <div class="card">
+      <h2>Orders Queue</h2>
+      <input id="orderSearch" oninput="renderOrders()" placeholder="Search orders..." />
+      <div id="ordersTable"></div>
+    </div>
+  </section>
+
+  <section id="scanner" class="tab hidden">
+    <div class="card cheer">
+      <h2>Barcode Scan / Search</h2>
+      <p class="small">Use your camera when supported, or type/paste a barcode or SKU. Add barcode numbers to garments, DTF, or HTV items first.</p>
+      <div class="grid2">
+        <input id="scanInput" placeholder="Scan or type barcode/SKU" oninput="scanLookup()" />
+        <button onclick="scanLookup()">Find Item</button>
+      </div>
+      <div class="actions">
+        <button class="secondary" onclick="startBarcodeCamera()">Start Camera Scanner</button>
+        <button class="secondary" onclick="stopBarcodeCamera()">Stop Camera</button>
+      </div>
+      <div class="cameraBox hidden" id="cameraBox">
+        <video id="scannerVideo" muted playsinline></video>
+        <p class="small">Camera scanner uses the browser BarcodeDetector when available. Manual search always works.</p>
+      </div>
+      <div id="scanResults"></div>
+    </div>
+  </section>
+
+  <section id="reports" class="tab hidden">
+    <div class="card">
+      <h2>Reports & Backup</h2>
+      <div class="actions">
+        <button onclick="exportAll()">Download Backup JSON</button>
+        <button class="secondary" onclick="document.getElementById('importFile').click()">Import Backup JSON</button>
+        <button class="secondary" onclick="exportCSV('all')">Export All CSV Files</button>
+        <button class="danger" onclick="clearAll()">Clear All Data</button>
+      </div>
+      <input class="hidden" id="importFile" type="file" accept=".json" onchange="importAll(event)" />
+      <div class="notice">Backup before making big changes. Future-you will be glad.</div>
+      <div id="reportsSummary"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const SIZES = ["YXS","YS","YM","YL","YXL","XS","S","M","L","XL","2XL","3XL","4XL","5XL"];
+let garments = JSON.parse(localStorage.getItem("rcd_garments") || "[]");
+let dtf = JSON.parse(localStorage.getItem("rcd_dtf") || "[]");
+let htv = JSON.parse(localStorage.getItem("rcd_htv") || "[]");
+let orders = JSON.parse(localStorage.getItem("rcd_orders") || "[]");
+let scannerStream = null;
+let scannerTimer = null;
+
+function id(){ return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+function val(x){ return document.getElementById(x).value.trim(); }
+function num(x){ return Number(document.getElementById(x).value || 0); }
+function money(n){ return "$" + Number(n || 0).toFixed(2); }
+function save(){
+  localStorage.setItem("rcd_garments", JSON.stringify(garments));
+  localStorage.setItem("rcd_dtf", JSON.stringify(dtf));
+  localStorage.setItem("rcd_htv", JSON.stringify(htv));
+  localStorage.setItem("rcd_orders", JSON.stringify(orders));
+  renderAll();
+}
+function showTab(name){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.add("hidden"));
+  document.getElementById(name).classList.remove("hidden");
+  document.querySelectorAll(".tabbtn").forEach(b=>b.classList.remove("active"));
+  [...document.querySelectorAll(".tabbtn")].find(b=>b.textContent.toLowerCase().includes(name.split("-")[0]) || (name==="dashboard" && b.textContent==="Dashboard"))?.classList.add("active");
+  if(name==="reports") renderReports();
+}
+function initBulkSizes(){
+  const wrap = document.getElementById("bulkSizes");
+  wrap.innerHTML = SIZES.map(s=>`<div class="sizebox"><label>${s}</label><input id="bulk_${s}" type="number" min="0" placeholder="0"></div>`).join("");
+}
+function clearBulkSizes(){ SIZES.forEach(s=>document.getElementById("bulk_"+s).value=""); }
+function bulkAddGarments(){
+  const type=val("bulkType"), brand=val("bulkBrand"), color=val("bulkColor");
+  if(!type || !brand || !color){ alert("Add type, brand/style, and color first."); return; }
+  let count=0;
+  SIZES.forEach(s=>{
+    const qty = Number(document.getElementById("bulk_"+s).value || 0);
+    if(qty>0){
+      garments.push({
+        id:id(), type, brand, color, size:s, qty,
+        cost:num("bulkCost"), location:val("bulkLocation"), reorder:num("bulkReorder"),
+        barcode: val("bulkBarcode") ? `${val("bulkBarcode")}-${s}` : "",
+        notes:val("bulkNotes")
+      });
+      count += qty;
+    }
+  });
+  if(count===0){ alert("Enter at least one size quantity."); return; }
+  clearBulkSizes();
+  save();
+  alert(`Nice! Added ${count} garments to inventory.`);
+}
+function addGarment(){
+  garments.push({id:id(),type:val("gType"),brand:val("gBrand"),color:val("gColor"),size:val("gSize"),qty:num("gQty"),cost:num("gCost"),location:val("gLocation"),reorder:num("gReorder"),barcode:val("gBarcode"),notes:val("gNotes")});
+  ["gBrand","gColor","gSize","gQty","gCost","gLocation","gReorder","gBarcode","gNotes"].forEach(x=>document.getElementById(x).value="");
+  save();
+}
+function addDTF(){
+  dtf.push({id:id(),name:val("dName"),team:val("dTeam"),size:val("dSize"),qty:num("dQty"),location:val("dLocation"),reorder:num("dReorder"),barcode:val("dBarcode"),notes:val("dNotes")});
+  ["dName","dTeam","dSize","dQty","dLocation","dReorder","dBarcode","dNotes"].forEach(x=>document.getElementById(x).value="");
+  save();
+}
+function addHTV(){
+  htv.push({id:id(),type:val("hType"),color:val("hColor"),width:val("hWidth"),yards:num("hYards"),alert:num("hAlert"),supplier:val("hSupplier"),location:val("hLocation"),barcode:val("hBarcode"),notes:val("hNotes")});
+  ["hType","hColor","hWidth","hYards","hAlert","hSupplier","hLocation","hBarcode","hNotes"].forEach(x=>document.getElementById(x).value="");
+  save();
+}
+function addOrder(){
+  orders.push({id:id(),customer:val("oCustomer"),item:val("oItem"),qty:num("oQty"),status:val("oStatus"),price:num("oPrice"),cost:num("oCost"),due:val("oDue"),notes:val("oNotes")});
+  ["oCustomer","oItem","oQty","oPrice","oCost","oDue","oNotes"].forEach(x=>document.getElementById(x).value="");
+  save();
+}
+function match(obj, q){ return JSON.stringify(obj).toLowerCase().includes(q.toLowerCase()); }
+function lowBadge(qty, alert){ return alert && Number(qty)<=Number(alert) ? `<span class="badge low">Low</span>` : `<span class="badge">OK</span>`; }
+function renderGarments(){
+  const q=val("garmentSearch");
+  const rows=garments.filter(x=>match(x,q)).map(x=>`<tr>
+    <td>${x.type}</td><td>${x.brand}</td><td>${x.color}</td><td>${x.size}</td><td>${x.qty}</td><td>${money(x.cost)}</td><td>${x.location||""}</td><td>${x.barcode||""}</td><td>${lowBadge(x.qty,x.reorder)}</td>
+    <td><button onclick="adjust('garments','${x.id}',-1)">-1</button> <button onclick="adjust('garments','${x.id}',1)">+1</button> <button class="secondary" onclick="duplicateItem('garments','${x.id}')">Copy</button> <button class="danger" onclick="removeItem('garments','${x.id}')">Delete</button></td>
+  </tr>`).join("");
+  document.getElementById("garmentsTable").innerHTML = table(["Type","Brand","Color","Size","Qty","Cost","Location","Barcode","Status","Actions"], rows);
+}
+function renderDTF(){
+  const q=val("dtfSearch");
+  const rows=dtf.filter(x=>match(x,q)).map(x=>`<tr>
+    <td>${x.name}</td><td>${x.team}</td><td>${x.size}</td><td>${x.qty}</td><td>${x.location||""}</td><td>${x.barcode||""}</td><td>${lowBadge(x.qty,x.reorder)}</td>
+    <td><button onclick="adjust('dtf','${x.id}',-1)">-1</button> <button onclick="adjust('dtf','${x.id}',1)">+1</button> <button class="secondary" onclick="duplicateItem('dtf','${x.id}')">Copy</button> <button class="danger" onclick="removeItem('dtf','${x.id}')">Delete</button></td>
+  </tr>`).join("");
+  document.getElementById("dtfTable").innerHTML = table(["Design","Team/Customer","Size","Qty","Location","Barcode","Status","Actions"], rows);
+}
+function renderHTV(){
+  const q=val("htvSearch");
+  const rows=htv.filter(x=>match(x,q)).map(x=>`<tr>
+    <td>${x.type}</td><td>${x.color}</td><td>${x.width}</td><td>${x.yards}</td><td>${x.supplier||""}</td><td>${x.location||""}</td><td>${x.barcode||""}</td><td>${lowBadge(x.yards,x.alert)}</td>
+    <td><button onclick="adjust('htv','${x.id}',-0.25)">-.25</button> <button onclick="adjust('htv','${x.id}',0.25)">+.25</button> <button class="secondary" onclick="duplicateItem('htv','${x.id}')">Copy</button> <button class="danger" onclick="removeItem('htv','${x.id}')">Delete</button></td>
+  </tr>`).join("");
+  document.getElementById("htvTable").innerHTML = table(["Type","Color","Width","Yards","Supplier","Location","Barcode","Status","Actions"], rows);
+}
+function renderOrders(){
+  const q=val("orderSearch");
+  const rows=orders.filter(x=>match(x,q)).map(x=>`<tr>
+    <td>${x.customer}</td><td>${x.item}</td><td>${x.qty}</td><td><span class="badge ${x.status==='Ready to Press'?'ready':''}">${x.status}</span></td><td>${money(x.price)}</td><td>${money(x.cost)}</td><td>${money((x.price||0)-(x.cost||0))}</td><td>${x.due||""}</td>
+    <td><button class="secondary" onclick="nextStatus('${x.id}')">Next Step</button> <button class="danger" onclick="removeItem('orders','${x.id}')">Delete</button></td>
+  </tr>`).join("");
+  document.getElementById("ordersTable").innerHTML = table(["Customer","Item","Qty","Status","Price","Cost","Profit","Due","Actions"], rows);
+}
+function table(headers, rows){
+  return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows || `<tr><td colspan="${headers.length}">Nothing here yet. Add something and let’s make it happen.</td></tr>`}</tbody></table></div>`;
+}
+function getList(type){ return type==="garments"?garments:type==="dtf"?dtf:type==="htv"?htv:orders; }
+function adjust(type,id,amt){
+  const item=getList(type).find(x=>x.id===id);
+  if(type==="htv") item.yards=Math.max(0, Number(item.yards||0)+amt);
+  else item.qty=Math.max(0, Number(item.qty||0)+amt);
+  save();
+}
+function duplicateItem(type,idv){
+  const list=getList(type); const item=list.find(x=>x.id===idv);
+  list.push({...item,id:id()});
+  save();
+}
+function removeItem(type,idv){
+  if(!confirm("Delete this item?")) return;
+  if(type==="garments") garments=garments.filter(x=>x.id!==idv);
+  if(type==="dtf") dtf=dtf.filter(x=>x.id!==idv);
+  if(type==="htv") htv=htv.filter(x=>x.id!==idv);
+  if(type==="orders") orders=orders.filter(x=>x.id!==idv);
+  save();
+}
+function nextStatus(idv){
+  const steps=["Waiting for Garments","Waiting for Transfers","Waiting for HTV","Ready to Press","Pressed/Complete","Picked Up"];
+  const o=orders.find(x=>x.id===idv);
+  let i=steps.indexOf(o.status); o.status=steps[Math.min(i+1,steps.length-1)];
+  save();
+}
+function renderDashboard(){
+  document.getElementById("statGarments").textContent = garments.reduce((a,b)=>a+Number(b.qty||0),0);
+  document.getElementById("statDtf").textContent = dtf.reduce((a,b)=>a+Number(b.qty||0),0);
+  document.getElementById("statHtv").textContent = htv.reduce((a,b)=>a+Number(b.yards||0),0).toFixed(1);
+  document.getElementById("statReady").textContent = orders.filter(o=>o.status==="Ready to Press").length;
+  const lows=[
+    ...garments.filter(x=>x.reorder && Number(x.qty)<=Number(x.reorder)).map(x=>`Garment: ${x.brand} ${x.color} ${x.size} — ${x.qty} left`),
+    ...dtf.filter(x=>x.reorder && Number(x.qty)<=Number(x.reorder)).map(x=>`DTF: ${x.name} ${x.size} — ${x.qty} left`),
+    ...htv.filter(x=>x.alert && Number(x.yards)<=Number(x.alert)).map(x=>`HTV: ${x.type} ${x.color} — ${x.yards} yards left`)
+  ];
+  document.getElementById("lowStockList").innerHTML = lows.length ? lows.map(x=>`<div class="notice">${x}</div>`).join("") : `<div class="notice">No low stock alerts. Looking good.</div>`;
+  document.getElementById("happyNote").textContent = garments.length || dtf.length || htv.length || orders.length ? "Inventory is moving. Keep it tidy and your orders get easier." : "Add inventory to get started. You’ve got this.";
+}
+function scanLookup(){
+  const q=val("scanInput");
+  const results=[
+    ...garments.filter(x=>match(x,q)).map(x=>["Garment",`${x.brand} ${x.color} ${x.size}`,`Qty: ${x.qty}`,x.barcode]),
+    ...dtf.filter(x=>match(x,q)).map(x=>["DTF",`${x.name} ${x.size}`,`Qty: ${x.qty}`,x.barcode]),
+    ...htv.filter(x=>match(x,q)).map(x=>["HTV",`${x.type} ${x.color}`,`Yards: ${x.yards}`,x.barcode])
+  ];
+  document.getElementById("scanResults").innerHTML = q ? table(["Area","Item","On Hand","Barcode"], results.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]||""}</td></tr>`).join("")) : "";
+}
+async function startBarcodeCamera(){
+  if(!("BarcodeDetector" in window)){ alert("Camera barcode detection is not supported in this browser. Manual barcode/SKU search still works."); return; }
+  document.getElementById("cameraBox").classList.remove("hidden");
+  scannerStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+  const video=document.getElementById("scannerVideo");
+  video.srcObject=scannerStream; await video.play();
+  const detector = new BarcodeDetector({formats:["code_128","ean_13","ean_8","upc_a","upc_e","qr_code"]});
+  scannerTimer = setInterval(async()=>{
+    try{
+      const codes=await detector.detect(video);
+      if(codes.length){
+        document.getElementById("scanInput").value=codes[0].rawValue;
+        scanLookup();
+        stopBarcodeCamera();
+      }
+    }catch(e){}
+  },600);
+}
+function stopBarcodeCamera(){
+  if(scannerTimer) clearInterval(scannerTimer);
+  if(scannerStream) scannerStream.getTracks().forEach(t=>t.stop());
+  scannerStream=null; scannerTimer=null;
+  document.getElementById("cameraBox").classList.add("hidden");
+}
+function renderReports(){
+  const revenue=orders.reduce((a,b)=>a+Number(b.price||0),0);
+  const costs=orders.reduce((a,b)=>a+Number(b.cost||0),0);
+  document.getElementById("reportsSummary").innerHTML = `
+    <div class="statgrid">
+      <div class="stat"><span>Total order revenue</span><b>${money(revenue)}</b></div>
+      <div class="stat"><span>Total order cost</span><b>${money(costs)}</b></div>
+      <div class="stat"><span>Estimated profit</span><b>${money(revenue-costs)}</b></div>
+      <div class="stat"><span>Total orders</span><b>${orders.length}</b></div>
+    </div>`;
+}
+function exportAll(){
+  downloadFile("redwood-coast-inventory-backup.json", JSON.stringify({garments,dtf,htv,orders,exported:new Date().toISOString()},null,2), "application/json");
+}
+function importAll(event){
+  const file=event.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const data=JSON.parse(reader.result);
+    garments=data.garments||[]; dtf=data.dtf||[]; htv=data.htv||[]; orders=data.orders||[];
+    save(); alert("Backup imported successfully.");
+  };
+  reader.readAsText(file);
+}
+function csv(rows){
+  return rows.map(r=>r.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");
+}
+function exportCSV(type){
+  if(type==="garments"||type==="all") downloadFile("garments.csv", csv([["Type","Brand","Color","Size","Qty","Cost","Location","Reorder","Barcode","Notes"],...garments.map(x=>[x.type,x.brand,x.color,x.size,x.qty,x.cost,x.location,x.reorder,x.barcode,x.notes])]), "text/csv");
+  if(type==="dtf"||type==="all") downloadFile("dtf.csv", csv([["Design","Team","Size","Qty","Location","Reorder","Barcode","Notes"],...dtf.map(x=>[x.name,x.team,x.size,x.qty,x.location,x.reorder,x.barcode,x.notes])]), "text/csv");
+  if(type==="htv"||type==="all") downloadFile("htv.csv", csv([["Type","Color","Width","Yards","Alert","Supplier","Location","Barcode","Notes"],...htv.map(x=>[x.type,x.color,x.width,x.yards,x.alert,x.supplier,x.location,x.barcode,x.notes])]), "text/csv");
+  if(type==="all") downloadFile("orders.csv", csv([["Customer","Item","Qty","Status","Price","Cost","Due","Notes"],...orders.map(x=>[x.customer,x.item,x.qty,x.status,x.price,x.cost,x.due,x.notes])]), "text/csv");
+}
+function downloadFile(name, content, mime){
+  const blob=new Blob([content],{type:mime});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  URL.revokeObjectURL(a.href);
+}
+function clearAll(){
+  if(!confirm("This clears all inventory and orders on this device. Download a backup first if needed. Continue?")) return;
+  garments=[]; dtf=[]; htv=[]; orders=[]; save();
+}
+function renderAll(){ renderDashboard(); renderGarments(); renderDTF(); renderHTV(); renderOrders(); renderReports(); scanLookup(); }
+initBulkSizes();
+renderAll();
+</script>
+</body>
+</html>
